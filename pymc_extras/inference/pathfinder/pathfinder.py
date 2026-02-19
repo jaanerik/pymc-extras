@@ -550,7 +550,8 @@ def bfgs_sample_sparse(
     # qr_input: (L, N, 2J) — element-wise multiply instead of (L, N, N) @ (L, N, 2J)
     qr_input = inv_sqrt_alpha[..., None] * beta
     Q, R = pytensor.scan(
-        fn=pt.linalg.qr, sequences=[qr_input], allow_gc=False, return_updates=False
+        fn=lambda x: pt.linalg.qr(x, mode="economic"),
+        sequences=[qr_input], allow_gc=False, return_updates=False,
     )
 
     IdN = pt.eye(R.shape[1])[None, ...]
